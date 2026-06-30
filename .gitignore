@@ -1,0 +1,29 @@
+node_modules/
+.opencode/node_modules/
+.opencode/dashboard/node_modules/
+.opencode/_archive/
+.opencode/blackboard/events.jsonl
+.opencode/blackboard/board.json
+.opencode/blackboard/specs/*
+!.opencode/blackboard/specs/.gitkeep
+.opencode/blackboard/snapshots/
+.opencode/blackboard/postmortems/
+# HMAC signing key — MUST NOT be committed (security: forgeable chain if leaked)
+.opencode/blackboard/.salt
+# Runtime state — large, append-only, regenerated on each run
+.opencode/blackboard/chaos.jsonl
+.opencode/blackboard/escalations.jsonl
+.opencode/blackboard/chain.json
+.opencode/blackboard/ledger.md
+.opencode/dashboard-test.log
+.opencode/dashboard-test.err
+.opencode/dashboard-arch.log
+.opencode/dashboard-arch.err
+.opencode/dashboard.pid
+*.log
+*.err
+.DS_Store
+.tmp-test/
+.tmp-otel-test/
+.tmp-llm-test/
+.tmp-agent-*/

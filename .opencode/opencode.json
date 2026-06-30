@@ -1,0 +1,44 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "build",
+  "instructions": ["AGENTS.md"],
+  "permission": {
+    "edit": {
+      "sandbox/**": "allow",
+      ".opencode/dashboard/**": "allow",
+      ".opencode/blackboard/specs/**": "allow",
+      ".opencode/AGENTS.md": "allow",
+      "*.md": "ask",
+      "*": "ask"
+    },
+    "bash": {
+      "git *": "allow",
+      "bun *": "allow",
+      "node *": "allow",
+      "npm *": "allow",
+      "npx *": "allow",
+      "echo *": "allow",
+      "cat *": "allow",
+      "ls *": "allow",
+      "tsc *": "allow",
+      "rm *": "deny",
+      "*": "ask"
+    },
+    "webfetch": "allow",
+    "read": "allow",
+    "grep": "allow",
+    "glob": "allow"
+  },
+  "plugin": [
+    "./.opencode/plugin/blackboard-writer.ts",
+    "./.opencode/plugin/dashboard-server.ts"
+  ],
+  "compaction": {
+    "auto": true,
+    "tail_turns": 15
+  },
+  "tool_output": {
+    "max_lines": 200,
+    "max_bytes": 8192
+  }
+}

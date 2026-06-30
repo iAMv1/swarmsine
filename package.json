@@ -1,0 +1,112 @@
+{
+  "name": "swarmsine",
+  "version": "0.5.0",
+  "description": "Self-healing, event-sourced, tier-gated agent harness with a signed blackboard. 16 agents Â· 7 skills Â· MCP Â· swarm Â· OTel. No API key required for the core (Layer 1); opencode subprocess drives the AI layer (Layer 2).",
+  "type": "module",
+  "main": "lib/dashboard/derive.js",
+  "bin": {
+    "ao": "./bin/ao.cjs",
+    "swarmsine": "./bin/ao.cjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "lib",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "OTEL_MAPPING.md"
+  ],
+  "scripts": {
+    "tui": "tsx .opencode/dashboard/tui.ts",
+    "dashboard": "tsx .opencode/plugin/dashboard-server.ts",
+    "start": "tsx src/commands/start.ts",
+    "stop": "tsx src/commands/stop.ts",
+    "status": "tsx src/commands/status.ts",
+    "agents": "tsx src/commands/agents.ts",
+    "swarm": "tsx src/commands/swarm.ts",
+    "skill": "tsx src/commands/skill.ts",
+    "mcp": "tsx src/commands/mcp.ts",
+    "pipeline": "tsx src/commands/pipeline.ts",
+    "verify": "tsx src/commands/verify.ts",
+    "otel-export": "tsx src/commands/otel-export.ts",
+    "test": "tsx tests/dashboard.test.ts && tsx tests/architecture.test.ts && tsx tests/orchestrator.test.ts && tsx tests/otel-export.test.ts && tsx tests/dashboard-derive.test.ts && tsx tests/agents.test.ts && tsx tests/swarm.test.ts && tsx tests/skill-runner.test.ts && tsx tests/mcp.test.ts && tsx tests/dashboard-actions.test.ts && tsx tests/llm-driver.test.ts && tsx tests/multi-opencode.test.ts && tsx tests/dashboard-modules.test.ts",
+    "test:dashboard": "tsx tests/dashboard.test.ts",
+    "test:architecture": "tsx tests/architecture.test.ts",
+    "test:orchestrator": "tsx tests/orchestrator.test.ts",
+    "test:otel": "tsx tests/otel-export.test.ts",
+    "test:derive": "tsx tests/dashboard-derive.test.ts",
+    "test:agents": "tsx tests/agents.test.ts",
+    "test:swarm": "tsx tests/swarm.test.ts",
+    "test:skill": "tsx tests/skill-runner.test.ts",
+    "test:mcp": "tsx tests/mcp.test.ts",
+    "test:actions": "tsx tests/dashboard-actions.test.ts",
+    "test:llm": "tsx tests/llm-driver.test.ts",
+    "test:multi-opencode": "tsx tests/multi-opencode.test.ts",
+    "typecheck": "tsc --noEmit",
+    "install:lean": "npm prune --omit=dev && echo \"lean install done: only runtime deps remain (~12 MB)\"",
+    "install:dev": "npm install --include=dev --no-audit --no-fund",
+    "prepublishOnly": "npm run typecheck && npm test",
+    "postinstall": "node ./bin/postinstall.cjs"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-harness",
+    "agent-orchestration",
+    "multi-agent",
+    "swarm",
+    "harness",
+    "self-healing",
+    "antifragile",
+    "event-sourced",
+    "signed-blackboard",
+    "tier-gate",
+    "hmac-chain",
+    "mcp",
+    "model-context-protocol",
+    "opencode",
+    "claude",
+    "opentelemetry",
+    "otel",
+    "agent-skills",
+    "chaos-engineering"
+  ],
+  "author": {
+    "name": "swarmsine contributors"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "dependencies": {
+    "tsx": "^4.19.0"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=1.17.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode-ai/plugin": { "optional": true }
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": ">=1.17.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ItzP/swarmsine.git"
+  },
+  "homepage": "https://github.com/ItzP/swarmsine#readme",
+  "bugs": {
+    "url": "https://github.com/ItzP/swarmsine/issues"
+  }
+}

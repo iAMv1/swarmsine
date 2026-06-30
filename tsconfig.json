@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "types": ["node"]
+  },
+  "include": [
+    "src/**/*",
+    "lib/**/*",
+    "tests/**/*",
+    "bin/**/*",
+    ".opencode/plugin/**/*",
+    ".opencode/dashboard/**/*",
+    "sandbox/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    ".tmp-test",
+    ".tmp-otel-test",
+    ".tmp-llm-test"
+  ]
+}
